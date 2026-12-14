@@ -121,7 +121,8 @@ app.post("/api/withdrawals", requireUser, async (req,res) => {
   const client = await pool.connect();
   try {
     await client.query("BEGIN");
-    const b = await client.query("SELECT COALESCE(SUM(CASE WHEN entry_type IN ('accrual','withdrawal_release','admin_adjustment') THEN amount ELSE -amount END),0) AS available FROM reward_ledger WHERE user_id=$1 AND asset='TON' FOR UPDATE", [req.user.id]);
+    await client.query("SELECT id FROM users WHERE id=$1 FOR UPDATE", [req.user.id]);
+    const b = await client.query("SELECT COALESCE(SUM(CASE WHEN entry_type IN ('accrual','withdrawal_release','admin_adjustment') THEN amount ELSE -amount END),0) AS available FROM reward_ledger WHERE user_id=$1 AND asset='TON'", [req.user.id]);
     if (Number(b.rows[0].available)<amount) { await client.query("ROLLBACK"); return res.status(400).json({error:"Insufficient available balance"}); }
     await client.query("INSERT INTO reward_ledger(user_id,asset,entry_type,amount,note) VALUES($1,'TON','withdrawal_reserve',$2,'Reserved for pending withdrawal')", [req.user.id,amount]);
     const w = await client.query("INSERT INTO withdrawals(user_id,asset,amount,destination) VALUES($1,'TON',$2,$3) RETURNING id,status,amount,asset,created_at", [req.user.id,amount,destination]);
