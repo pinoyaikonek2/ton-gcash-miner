@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080d18"><title>TON-GCash Miner</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://unpkg.com/@tonconnect/ui@latest/dist/tonconnect-ui.min.js"></script>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header><div class="brand"><span class="coin">₿</span><div><b>TON-GCASH MINER</b><small>TESTNET REWARDS</small></div></div><span class="pill">TESTNET</span></header>
+    <section class="hero card"><p class="muted">AVAILABLE TON REWARDS</p><div class="balance" id="balance">0.000000000</div><span class="muted">TON · Platform reward ledger</span><div class="actions"><button id="connect">Connect TON wallet</button><button class="secondary" id="refresh">Refresh</button></div><p id="wallet" class="tiny muted">Wallet not connected</p></section>
+    <section class="grid">
+      <article class="card"><span class="muted">REWARD RATE</span><h2 id="rate">0.000010 TON/hr</h2><small class="muted">Demo rate; not native mining</small></article>
+      <article class="card"><span class="muted">SESSION</span><h2 id="session">Inactive</h2><small class="muted">Claim periodically</small></article>
+    </section>
+    <section class="card"><h3>Reward session</h3><p class="muted">This app records operator-funded platform rewards. It does not mine TON on your phone or validate blocks.</p><div class="actions"><button id="start">Start session</button><button class="secondary" id="claim">Claim accrued</button><button class="danger" id="stop">Stop</button></div><p id="notice" class="notice">Ready.</p></section>
+    <section class="card"><h3>Request withdrawal</h3><label>Amount (TON)<input id="amount" type="number" min="0.5" step="0.000000001" placeholder="0.5"></label><label>TON wallet address<input id="destination" placeholder="Connect wallet or paste testnet address"></label><button id="withdraw">Submit for admin review</button><p class="tiny muted">Manual review only. No automatic transfer. Minimum is configured by the operator.</p></section>
+    <section class="card"><h3>Withdrawal history</h3><div id="history" class="muted">No requests loaded.</div></section>
+    <footer>GRAM disabled pending verified token identity · GCash PHP payouts not enabled</footer>
+  </main>
+  <script src="/app.js"></script>
+</body></html>
